@@ -49,7 +49,7 @@ This step is ideal with customer issues, where developer can ask customer for wo
         "maxPlayers":{"type":"LONG", "to":2000},
         "minPlayers":{"type":"LONG"},
         "categories":{"type":"STRING", "words":2, "tokens":[ "Abstract Strategy", "Action / Dexterity", "Adventure", "Age of Reason", "American Civil War"]
-        "created":{"type":"DATE", "from":"1980-01-01T00:00:00", "step":5, "to":"2015-12-31T23:59:59", "unit":"DAYS"}
+        "created":{"type":"DATE", "from":"1980-01-01T00:00:00", "step":5, "to":"2015-12-31T23:59:59", "unit":"DAYS", "pattern"="yyyy-MM-dd"}
       }
     } ]
 }
@@ -68,6 +68,7 @@ Name | Supported | Info | Values
 "to" | NUMERIC and DATE | Highest number or date in range | 1...N or date in format yyyy-MM-dd'T'HH:mm:ss
 "step" | NUMERIC and DATE | Number representing how much will be added | 1..N
 "unit" | DATE | Enum represeting time/date unit for "step" | [Java 8 ChronoUnit](https://docs.oracle.com/javase/8/docs/api/java/time/temporal/ChronoUnit.html)
+"pattern" | DATE | Format for displaying date to JSON | [Date format in String](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html)
 "cidrAddress" | IP | CIDR address for defining range of unique addresses | "IP::MASK" like 127.0.0.0::24
 
 ## Step 3. Insert workload to existing/new index
