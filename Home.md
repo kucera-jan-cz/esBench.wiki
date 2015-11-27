@@ -5,10 +5,26 @@ There are 3 usual steps to running esBench:
 * [Step 2. Evaluate/Modify workload]()
 * [Step 3. Insert workload to existing/new index]()
 
+
 * [Examples]()
 
 ## Step 1. Collect workload from existing index
 First step is to choose existing index from which esBench creates workload. Workload in esBench notation represents metadata information about index. Workload contains info about index types and fields with prescription how to generate field values.
+
+### Step 1.A Properties and configuration
+esBech contains many properties, all defined with defaults however some of the will need to be changed for every user. Such properties are f.e ElasticSearch **_host_, _cluster.name_, _index_, _type_** since they will vary. For that purpose esBench support multi-tier property handling which is evaluated in this order
+* 1. Use defaults - explanation and default values can be visited at [default.properties](https://github.com/kucera-jan-cz/esBench/blob/master/elastic-module/src/main/resources/default.properties)
+* 2. Properties from configuration file defined by --conf=my_conf_file
+* 3. Command line parameters - esBench accepts parameters with '--', f.e --index=my_index
+
+
+### Command line example:
+````
+esbench collect --host=localhost --index=board_games --type=game --workload=workloads/gb_histo.json
+esbench collect --conf=conf/bg_config.properties
+
+````
+
 
 ## Step 2. Evaluate/Modify workload [OPTIONAL]
 Once esBench finish collection, user can check out/evaluate results. Workload file is written in JSON format, the core information is at "histogram/fields" element where all Elasticsearch fields are listed.
@@ -54,20 +70,31 @@ Name | Supported | Info | Values
 "unit" | DATE | Enum represeting time/date unit for "step" | [Java 8 ChronoUnit](https://docs.oracle.com/javase/8/docs/api/java/time/temporal/ChronoUnit.html)
 "cidrAddress" | IP | CIDR address for defining range of unique addresses | "IP::MASK" like 127.0.0.0::24
 
-### Command line example:
-````
-esbench collect --host=localhost --index=board_games --workload=workloads/gb_histo.json
-esbench insert --host=localhost --index=bg_generated --type=game --workload=workloads/gb_histo.json
-
-esbench insert --conf=conf/bg_config.properties
-````
 ## Step 3. Insert workload to existing/new index
+The last step is to actually generate and send those generated documents to Elasticsearch. esBench will take workload and start creating documents and field values based on workload's field definition shown in [Step 2. Evaluate/Modify workload]().
+
+Now it's good time to explain how field values are created, let's take String for example:
+We have ```"name" : {"type":"STRING", "words" : 2, "tokens" : ["A", "B", "C"]```
+esBench will start to create fields for "name" which has two "words" out of "tokens" array like this:
+```
+//First document
+"name": "A B"
+//Second doc
+"name" : "C A"
+//Third doc
+"name" : "B C"
+```
+In a nutshell, esBench us using modulo for creating field values and entire documents by combining tokens based on workload prescription. The same goes for NUMERIC or DATE types.
 
 ## Examples
 Example 01: Collect workload from localhost cluster named **elasticsearch** of index **Games** and type **board_game** and send it to remote Elastic cluster named **production** to index **board_game** and type **game**
+````
 esbench collect --index=Games --type=board_game --workload=workloads/workload.json
 esbench insert --cluster.name=production --host=192.168.1.101 --index=board_game --type=game --workload=workloads/workload.json
+````
 
 Example 02: Collect workload from localhost cluster named **elasticsearch** of index **Games** for all types and send 1000 documents to the same index but of one type **game** and send it to new type **raw**
+````
 esbench collect --index=Games
 esbench insert --type=game --workload.type=raw
+````
