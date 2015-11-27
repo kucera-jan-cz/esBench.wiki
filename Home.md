@@ -1,9 +1,9 @@
 # **esBench** 
 There are 3 usual steps to running esBench:
 
-[Step 1. Collect workload from existing index]()
-[Step 2. Evaluate/Modify workload]()
-[Step 3. Insert workload to existing/new index]()
+* [Step 1. Collect workload from existing index]()
+* [Step 2. Evaluate/Modify workload]()
+* [Step 3. Insert workload to existing/new index]()
 
 # Step 1. Collect workload from existing index
 First step is to choose existing index from which esBench creates workload. Workload in esBench notation represents metadata information about index. Workload contains info about index types and fields with prescription how to generate field values.
