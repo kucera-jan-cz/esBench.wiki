@@ -5,10 +5,12 @@ There are 3 usual steps to running esBench:
 * [Step 2. Evaluate/Modify workload]()
 * [Step 3. Insert workload to existing/new index]()
 
-# Step 1. Collect workload from existing index
+* [Examples]()
+
+## Step 1. Collect workload from existing index
 First step is to choose existing index from which esBench creates workload. Workload in esBench notation represents metadata information about index. Workload contains info about index types and fields with prescription how to generate field values.
 
-# Step 2. Evaluate/Modify workload [OPTIONAL]
+## Step 2. Evaluate/Modify workload [OPTIONAL]
 Once esBench finish collection, user can check out/evaluate results. Workload file is written in JSON format, the core information is at "histogram/fields" element where all Elasticsearch fields are listed.
 User can simply add/edit/remove values to make document generation more precise. 
 This step is ideal with customer issues, where developer can ask customer for workload collection and customer can evaluate and remove any sensitive tokens/information from workload. Developer afterwards can generate documents in his development environment.
@@ -36,7 +38,7 @@ This step is ideal with customer issues, where developer can ask customer for wo
     } ]
 }
 ```
-## Step 2.A Workload field explanation
+### Step 2.A Workload field explanation
 Each field contains several attributes:
 
 Name | Supported | Info | Values
@@ -54,9 +56,18 @@ Name | Supported | Info | Values
 
 ### Command line example:
 ````
-esbench collect --host=localhost:9200 --index=board_games --workload=workloads/gb_histo.json
-esbench insert --host=localhost:9200 --index=bg_generated --type=game --workload=workloads/gb_histo.json
+esbench collect --host=localhost --index=board_games --workload=workloads/gb_histo.json
+esbench insert --host=localhost --index=bg_generated --type=game --workload=workloads/gb_histo.json
 
 esbench insert --conf=conf/bg_config.properties
 ````
-# Step 3. Insert workload to existing/new index
+## Step 3. Insert workload to existing/new index
+
+## Examples
+Example 01: Collect workload from localhost cluster named **elasticsearch** of index **Games** and type **board_game** and send it to remote Elastic cluster named **production** to index **board_game** and type **game**
+esbench collect --index=Games --type=board_game --workload=workloads/workload.json
+esbench insert --cluster.name=production --host=192.168.1.101 --index=board_game --type=game --workload=workloads/workload.json
+
+Example 02: Collect workload from localhost cluster named **elasticsearch** of index **Games** for all types and send 1000 documents to the same index but of one type **game** and send it to new type **raw**
+esbench collect --index=Games
+esbench insert --type=game --workload.type=raw
