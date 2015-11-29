@@ -39,14 +39,14 @@ More details can be found at [Detail to insert](https://github.com/kucera-jan-cz
 **NOTE** If you faster and more powerful insert, please take a lot at [clustered insert](https://github.com/kucera-jan-cz/esBench/wiki/Clustered-insert)
 
 ## Examples
-Example 01: Collect workload from localhost cluster named **elasticsearch** of index **Games** and type **board_game** and send it to remote Elastic cluster named **production** to index **board_game** and type **game**
+Example 01: Collect workload from localhost cluster named **elasticsearch** of index **Games** and type **board_game** and send 100 generated documents (default value) to remote Elastic cluster named **production** to index **board_game** and type **game**
 ````
 esbench collect --index=Games --type=board_game --workload=workloads/workload.json
-esbench insert --cluster.name=production --host=192.168.1.101 --index=board_game --type=game --workload=workloads/workload.json
+esbench insert --cluster.name=production --host=192.168.1.101 --index=board_game --type=game --workload=workloads/workload.json --
 ````
 
-Example 02: Collect workload from localhost cluster named **elasticsearch** of index **Games** for all types and send 1000 documents to the same index but of one type **game** and send it to new type **raw**
+Example 02: Collect workload from localhost cluster named **elasticsearch** of index **Games** for all types and send 5000 generated documents to the same index, type **game** using type from workload configuration named **raw**
 ````
 esbench collect --index=Games
-esbench insert --type=game --workload.type=raw
+esbench insert --index=Games --type=game --workload.type=raw --insert.docs=5000
 ````
