@@ -1,4 +1,4 @@
-# **esBench** 
+# **esBench** https://github.com/kucera-jan-cz/esBench/wiki/Home/_edit#
 There are 3 usual steps to running esBench:
 
 * [Step 1. Collect workload from existing index]()
@@ -28,6 +28,8 @@ esbench collect --conf=conf/bg_config.properties
 Once esBench finish collection, user can check out/evaluate results. Workload file is written in JSON format, the core information is at "histogram/fields" element where all Elasticsearch fields are listed.
 User can simply add/edit/remove values to make document generation more precise. 
 This step is ideal with customer issues, where developer can ask customer for workload collection and customer can evaluate and remove any sensitive tokens/information from workload. Developer afterwards can generate documents in his development environment.
+
+For more information, please refer to [detail](https://github.com/kucera-jan-cz/esBench/wiki/Explanation-of-workload-format)
 
 ## Step 3. Insert workload to existing/new index
 The last step is to actually generate and send those generated documents to Elasticsearch. esBench will take workload and start creating documents and field values based on workload's field definition shown in [Step 2. Evaluate/Modify workload]().
