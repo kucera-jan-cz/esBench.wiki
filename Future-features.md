@@ -1,6 +1,6 @@
 Name | State | Info
 --- | --- | ---
-Clustered insert | DONE | Ability to send JSON documents from multiple workstations at the same time
+Clustered insert | DONE (0.2.0) | Ability to send JSON documents from multiple workstations at the same time
 Support for JMeter | PROPOSED | Integrate esBench with [JMeter](https://github.com/apache/jmeter)
 Support for YCSB | PROPOSED | Integrate esBench with [YCSB](https://github.com/brianfrankcooper/YCSB)
 Scramble workload | PROPOSED | Ability to scramble/anonymize tokens for sensitive fields
