@@ -1,4 +1,4 @@
-# **esBench** https://github.com/kucera-jan-cz/esBench/wiki/Home/_edit#
+# **esBench**
 There are 3 usual steps to running esBench:
 
 * [Step 1. Collect workload from existing index]()
