@@ -74,18 +74,9 @@ Name | Supported | Info | Values
 ## Step 3. Insert workload to existing/new index
 The last step is to actually generate and send those generated documents to Elasticsearch. esBench will take workload and start creating documents and field values based on workload's field definition shown in [Step 2. Evaluate/Modify workload]().
 
-Now it's good time to explain how field values are created, let's take String for example:
-We have ```"name" : {"type":"STRING", "words" : 2, "tokens" : ["A", "B", "C"]```
-esBench will start to create fields for "name" which has two "words" out of "tokens" array like this:
-```
-//First document
-"name": "A B"
-//Second doc
-"name" : "C A"
-//Third doc
-"name" : "B C"
-```
-In a nutshell, esBench us using modulo for creating field values and entire documents by combining tokens based on workload prescription. The same goes for NUMERIC or DATE types.
+More details can be found at [Detail to insert](https://github.com/kucera-jan-cz/esBench/wiki/Detail-to-Insert)
+
+**NOTE** If you faster and more powerful insert, please take a lot at [clustered insert](https://github.com/kucera-jan-cz/esBench/wiki/Clustered-insert)
 
 ## Examples
 Example 01: Collect workload from localhost cluster named **elasticsearch** of index **Games** and type **board_game** and send it to remote Elastic cluster named **production** to index **board_game** and type **game**
