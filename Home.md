@@ -1,21 +1,22 @@
 # **esBench**
 There are 3 usual steps to running esBench:
-
+* [Preface Properties and configuration]()
 * [Step 1. Collect workload from existing index]()
 * [Step 2. Evaluate/Modify workload]()
 * [Step 3. Insert workload to existing/new index]()
 
 * [Examples]()
 
-## Step 1. Collect workload from existing index
-First step is to choose existing index from which esBench creates workload. Workload in esBench notation represents metadata information about index. Workload contains info about index types and fields with prescription how to generate field values.
-
-### Step 1.A Properties and configuration
+### Preface Properties and configuration
 esBech contains many properties, all defined with defaults however some of the will need to be changed for every user. Such properties are f.e ElasticSearch **_host_, _cluster.name_, _index_, _type_** since they will vary. For that purpose esBench support multi-tier property handling which is evaluated in this order
 * 1. Use defaults - explanation and default values can be visited at [default.properties](https://github.com/kucera-jan-cz/esBench/blob/master/elastic-module/src/main/resources/default.properties)
 * 2. Properties from configuration file defined by --conf=my_conf_file
 * 3. Command line parameters - esBench accepts parameters with '--', f.e --index=my_index
 
+In a nutshell we recommend to create your own configuration file by copying default.properties (located at examples/default.properties in esBench bundle) and modifying it based on your Elasticsearch cluster.
+
+## Step 1. Collect workload from existing index
+First step is to choose existing index from which esBench creates workload. Workload in esBench notation represents metadata information about index. Workload contains info about index types and fields with prescription how to generate field values.
 
 ### Command line example:
 ````
