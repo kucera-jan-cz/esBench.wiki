@@ -25,9 +25,12 @@ esBench will start to create fields for "name" which has two "words" out of "tok
 ```
 In a nutshell, esBench us using modulo for creating field values and entire documents by combining tokens based on workload prescription. The same goes for NUMERIC or DATE types.
 
-For array values the principle is the same just creating more values per one field
+For array values the principle is the same just creating more values per one field:
+
 We have ```"name" : {"type":"STRING", "array" : 2, "words" : 2, "tokens" : ["A", "B", "C"]```
+```
 //First document
 "name": ["A B", "C A"]
 //Second doc
 "name" : ["B C", "A B"]
+```
